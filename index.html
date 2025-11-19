@@ -1,24 +1,201 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Compramos Tu Oro - Madrid</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compramos Tu Oro — Madrid Centro | Plaza Callao</title>
+<meta name="description" content="Compramos oro, joyas, relojes de lujo, plata, antigüedades y obras de arte en Madrid. Tasación profesional en Plaza Callao. Pago en el acto. WhatsApp 641 697 549.">
+<meta name="keywords" content="compramos oro madrid, tasación oro, reloj rolex compra, plata compra madrid, obras de arte compra, Plaza Callao">
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
 <style>
-body { margin:0; font-family:Arial; background:black; color:white; }
-header { padding:40px; text-align:center; border-bottom:1px solid gold;}
-h1 { color:gold; font-size:38px; }
-section { padding:30px; max-width:800px; margin:auto; }
-button{background:gold;color:black;padding:15px 25px;border:none;font-size:20px;cursor:pointer;}
+:root{
+  --gold:#c9a23b;
+  --dark:#0b0b0b;
+  --muted:#bfbfbf;
+  --card:#0f0f0f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial;background:var(--dark);color:#fff;line-height:1.5}
+.container{max-width:1150px;margin:0 auto;padding:0 20px}
+.header{border-bottom:2px solid rgba(201,162,59,0.12)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;border-radius:8px;background:linear-gradient(135deg,#2b2b2b, #111);display:flex;align-items:center;justify-content:center;border:2px solid rgba(201,162,59,0.16)}
+.logo span{color:var(--gold);font-weight:700}
+h1.site-title{margin:0;font-size:20px;color:var(--gold);letter-spacing:1px}
+.contact-mini{font-size:14px;color:var(--muted)}
+nav.desktop{display:flex;gap:18px}
+nav.desktop a{color:#ddd;text-decoration:none;padding:10px 12px;border-radius:8px}
+nav.desktop a:hover{background:rgba(255,255,255,0.03);color:var(--gold)}
+.hero{
+  background-image:linear-gradient(180deg,rgba(0,0,0,0.4),rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1616628182509-08a3d5c3a5a1?auto=format&fit=crop&w=1500&q=80');
+  background-size:cover;background-position:center;color:#fff;padding:70px 0;border-bottom:1px solid rgba(201,162,59,0.06)
+}
+.hero .hero-inner{display:flex;gap:30px;align-items:center;justify-content:space-between}
+.hero .left{max-width:640px}
+h2{color:var(--gold);margin:6px 0 14px}
+.lead{font-size:20px;color:#eee;margin-bottom:18px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--gold);color:#080808;padding:14px 20px;border-radius:10px;border:none;font-weight:700;text-decoration:none}
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+.hero .right{width:320px}
+.card-small{background:linear-gradient(180deg,#0f0f0f,#0b0b0b);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:28px}
+.service{background:var(--card);padding:18px;border-radius:10px;border:1px solid rgba(201,162,59,0.06)}
+.service img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.section{padding:60px 0}
+.section h3{margin:0 0 12px 0;color:var(--gold)}
+.row{display:flex;gap:22px;align-items:stretch;flex-wrap:wrap}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{background:#0e0e0e;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+.whatsapp-fixed{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:14px 16px;border-radius:50px;z-index:999;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+.footer{border-top:1px solid rgba(201,162,59,0.06);padding:28px 0;margin-top:28px;text-align:center;color:#bbb}
+.small{font-size:13px;color:#bdbdbd}
+@media(max-width:900px){
+  .hero .hero-inner{flex-direction:column;text-align:center}
+  .hero .right{width:100%}
+  nav.desktop{display:none}
+  .about{grid-template-columns:1fr}
+}
 </style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"Compramos Tu Oro",
+  "image":"https://images.unsplash.com/photo-1616628182509-08a3d5c3a5a1",
+  "@id":"",
+  "url":"https://compramostuoro.github.io",
+  "telephone":"+34641697549",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"Plaza Callao",
+    "addressLocality":"Madrid",
+    "addressCountry":"ES"
+  },
+  "priceRange":"€",
+  "description":"Compra inmediata de oro, joyas, relojes de lujo, plata, antigüedades y obras de arte. Tasación profesional en Plaza Callao, Madrid."
+}
+</script>
 </head>
 <body>
-<header><h1>COMPRAMOS TU ORO</h1><p>Madrid - Plaza Callao</p></header>
-<section>
-<h2 style="color:gold;">Compra de Oro, Joyas y Relojes</h2>
-<p>Pagamos en el acto. Tasación profesional y seria.</p>
-<a href="https://wa.me/34641697549"><button>WhatsApp 641 697 549</button></a>
+<header class="header">
+  <div class="container topbar">
+    <div class="brand">
+      <div class="logo"><span>CTO</span></div>
+      <div>
+        <div class="site-title">COMPRAMOS TU ORO</div>
+        <div class="contact-mini small">Plaza Callao - Madrid · WhatsApp: 641 697 549</div>
+      </div>
+    </div>
+    <nav class="desktop">
+      <a href="#servicios">Servicios</a>
+      <a href="#empresa">Nuestra empresa</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="left">
+      <h2>Tasación profesional e inmediata</h2>
+      <p class="lead">Compramos oro, joyas, relojes de lujo (Rolex, Audemars Piguet, Patek), plata, obras de arte y antigüedades. Pago en el acto y máxima discreción.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://wa.me/34641697549" target="_blank" rel="noopener">WhatsApp · 641 697 549</a>
+        <a class="btn secondary" href="#servicios">Ver servicios</a>
+      </div>
+      <div style="margin-top:14px;color:var(--muted);font-size:14px">Ubicación: Plaza Callao · Atención por cita</div>
+    </div>
+    <div class="right card-small">
+      <strong>¿Tienes joyas o relojes? </strong>
+      <p class="small">Trae tus piezas para una tasación profesional. Aceptamos: oro, plata, relojes de lujo, cuadros, esculturas y objetos de colección.</p>
+      <ul class="small" style="margin:10px 0 0 16px;padding:0">
+        <li>Tasación gratuita</li>
+        <li>Pago inmediato en efectivo o transferencia</li>
+        <li>Discreción total</li>
+      </ul>
+    </div>
+  </div>
 </section>
-</body>
-</html>
+
+<section id="servicios" class="section">
+  <div class="container">
+    <h3>Qué compramos</h3>
+    <div class="services">
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1587930859642-79a3d1e6e3c1?auto=format&fit=crop&w=1200&q=80" alt="Oro y lingotes">
+        <h4>Oro y lingotes</h4>
+        <p>Compramos oro en cualquiera de sus formas: cadenas, anillos, lingotes, monedas y piezas rotas. Tasación justa y rápida.</p>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1200&q=80" alt="Relojes de lujo">
+        <h4>Relojes de lujo</h4>
+        <p>Especialistas en Rolex, Audemars Piguet, Patek Philippe, Omega y marcas premium. Tasación experta y confidencial.</p>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1513432800008-a900568fcc8e?auto=format&fit=crop&w=1200&q=80" alt="Obras de arte">
+        <h4>Obras de arte</h4>
+        <p>Compramos pintura contemporánea y clásica. Obra firmada, cuadros importantes (Miró, Dalí, etc.) y esculturas.</p>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80" alt="Plata y bronce">
+        <h4>Plata y figuras de bronce</h4>
+        <p>Antigüedades, cubertería, figuras y objetos en plata y bronce. Tasación profesional y pago inmediato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="empresa" class="section" style="background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)">
+  <div class="container about">
+    <div>
+      <h3>Sobre nuestra empresa</h3>
+      <p>En <strong>Compramos Tu Oro</strong> ofrecemos un servicio profesional y transparente. Nuestro equipo está formado por tasadores con experiencia en mercados de joyería y arte. Trabajamos en Plaza Callao, ofreciendo la máxima discreción y el mejor precio por sus piezas.</p>
+      <div class="features" style="margin-top:12px">
+        <div class="feature">Tasación profesional y sin compromiso</div>
+        <div class="feature">Pago rápido en efectivo o transferencia</div>
+        <div class="feature">Experiencia en relojes de alta gama</div>
+        <div class="feature">Compra de obras de arte y antigüedades</div>
+      </div>
+    </div>
+    <div>
+      <div class="card-small">
+        <h4>Cómo trabajamos</h4>
+        <ol style="margin:8px 0 0 18px;color:#ddd">
+          <li>Solicita cita por WhatsApp.</li>
+          <li>Trae tus piezas a Plaza Callao.</li>
+          <li>Realizamos tasación profesional en el acto.</li>
+          <li>Si acepta la oferta, pago inmediato.</li>
+        </ol>
+        <p class="small" style="margin-top:8px">La transparencia y la confianza son nuestra prioridad. Si desea más información, contáctenos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="section">
+  <div class="container">
+    <h3>Galería</h3>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1592878849123-2d0e8d4d7c9b?auto=format&fit=crop&w=1200&q=80" alt="Lingote">
+      <img src="https://images.unsplash.com/photo-1519885306639-3b1a3d4e5f19?auto=format&fit=crop&w=1200&q=80" alt="Rolex">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" alt="Dinero efectivo">
+      <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=80" alt="Cuadro">
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section">
+  <div class="container">
+    <h3>Contacto y ubicación</h3>
+    <div class="row" style="gap:20px">
+      <div style="flex:1;min-width:260px">
+        <p class="small">WhatsApp / Teléfono: <strong>641 697 549</strong></p>
+        <p class="small">Dirección: Plaza Callao, Madrid (zona céntrica, atención por cita)</p>
+        <p class="small">Horario: Lunes a Sábado, 10:00 - 19:00 (sujeto a cita)</p>
+        <p style="margin-top:12px"><a class="btn" href="https://wa.me/34641697549
